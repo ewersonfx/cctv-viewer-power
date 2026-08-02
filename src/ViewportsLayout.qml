@@ -651,8 +651,7 @@ FocusScope {
         }
         var topLeftElement = model.get(topLeftIndex);
 
-        if (d.selectionWidth() !== d.selectionHeight() ||
-            d.selectionWidth() <= 0 || d.selectionHeight() <= 0 ||
+        if (d.selectionWidth() <= 0 || d.selectionHeight() <= 0 ||
             (d.selectionWidth() >= root.size.width && d.selectionHeight() >= root.size.height)) {
             return false;
         }

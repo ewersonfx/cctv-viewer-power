@@ -50,3 +50,10 @@ compile_commands.json
 
 # QtCreator local machine specific files for imported projects
 *creator.user*
+
+# Generated documentation and patch files
+BUILD_SUMMARY.md
+merge_cells_changes.patch
+
+# Build output
+build/
