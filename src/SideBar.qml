@@ -456,16 +456,151 @@ FocusScope {
                                 enabled: rootSideBar.currentViewportIndex >= 0
                                 anchors.fill: parent
 
+                                // Get current viewport item
+                                readonly property var currentItem: enabled ? Utils.currentModel().get(currentViewportIndex) : null
+                                readonly property bool isPrimaryCell: currentItem && currentItem.sourceType === 0 && currentItem.url !== ""
+                                readonly property bool isSecondaryCell: currentItem && currentItem.sourceType === 1
+
+                                // Source Type Selector - ALWAYS SHOW
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 4
+
+                                    Text {
+                                        text: qsTr("Source Type:")
+                                        color: "white"
+                                        Layout.preferredWidth: 100
+                                    }
+
+                                    ComboBox {
+                                        id: sourceTypeCombo
+                                        Layout.fillWidth: true
+
+                                        model: [qsTr("Url"), qsTr("Parent Cell")]
+                                        currentIndex: viewportLayout.enabled ? viewportLayout.currentItem.sourceType : 0
+
+                                        onActivated: {
+                                            viewportLayout.currentItem.sourceType = currentIndex;
+                                        }
+                                    }
+                                }
+
+                                // URL TextField - VISIBLE ONLY FOR URL SOURCE TYPE
                                 TextField {
-                                    text: enabled ? Utils.currentModel().get(currentViewportIndex).url : ""
+                                    visible: sourceTypeCombo.currentIndex === 0
+                                    text: viewportLayout.enabled && viewportLayout.currentItem ? viewportLayout.currentItem.url : ""
                                     placeholderText: qsTr("Url")
                                     selectByMouse: true
 
                                     Layout.fillWidth: true
 
-                                    onEditingFinished: Utils.currentModel().get(currentViewportIndex).url = text
+                                    onEditingFinished: {
+                                        if (viewportLayout.currentItem) {
+                                            viewportLayout.currentItem.url = text;
+                                        }
+                                    }
                                 }
 
+                                // PARENT CELL SELECTOR - VISIBLE ONLY WHEN PARENT CELL TYPE
+                                RowLayout {
+                                    visible: sourceTypeCombo.currentIndex === 1
+                                    Layout.fillWidth: true
+                                    spacing: 4
+
+                                    Text {
+                                        text: qsTr("Parent Cell:")
+                                        color: "white"
+                                        Layout.preferredWidth: 100
+                                    }
+
+                                    ComboBox {
+                                        id: parentCellCombo
+                                        Layout.fillWidth: true
+
+                                        model: {
+                                            // List only primary cells (with URL and lensCount > 1)
+                                            var items = [];
+                                            var model = Utils.currentModel();
+                                            for (var i = 0; i < model.count; i++) {
+                                                var cell = model.get(i);
+                                                if (cell.sourceType === 0 && cell.url !== "" && cell.splitCount > 1) {
+                                                    items.push(qsTr("Cell #%1").arg(i));
+                                                }
+                                            }
+                                            return items;
+                                        }
+
+                                        currentIndex: {
+                                            if (!viewportLayout.enabled || !viewportLayout.currentItem) return 0;
+                                            var parentIdx = viewportLayout.currentItem.parentCellIndex;
+                                            if (parentIdx < 0) return 0;
+                                            
+                                            // Find position in filtered list
+                                            var pos = 0;
+                                            var model = Utils.currentModel();
+                                            for (var i = 0; i < model.count; i++) {
+                                                var cell = model.get(i);
+                                                if (cell.sourceType === 0 && cell.url !== "" && cell.splitCount > 1) {
+                                                    if (i === parentIdx) return pos;
+                                                    pos++;
+                                                }
+                                            }
+                                            return 0;
+                                        }
+
+                                        onActivated: {
+                                            // Find actual cell index from filtered list
+                                            var pos = 0;
+                                            var model = Utils.currentModel();
+                                            for (var i = 0; i < model.count; i++) {
+                                                var cell = model.get(i);
+                                                if (cell.sourceType === 0 && cell.url !== "" && cell.splitCount > 1) {
+                                                    if (pos === currentIndex) {
+                                                        viewportLayout.currentItem.parentCellIndex = i;
+                                                        return;
+                                                    }
+                                                    pos++;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // DISPLAY INDEX - VISIBLE ONLY FOR SECONDARY CELLS
+                                RowLayout {
+                                    visible: sourceTypeCombo.currentIndex === 1
+                                    Layout.fillWidth: true
+                                    spacing: 4
+
+                                    Text {
+                                        text: qsTr("Display Index:")
+                                        color: "white"
+                                        Layout.preferredWidth: 100
+                                    }
+
+                                    SpinBox {
+                                        Layout.fillWidth: true
+                                        from: 0
+                                        to: 16
+                                        value: viewportLayout.enabled && viewportLayout.currentItem ? viewportLayout.currentItem.displayIndex : 0
+
+                                        onValueModified: {
+                                            if (viewportLayout.currentItem) {
+                                                viewportLayout.currentItem.displayIndex = value;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    visible: sourceTypeCombo.currentIndex === 1
+                                    text: qsTr("0 = Full stream\n1+ = Specific lens")
+                                    color: "#cccccc"
+                                    font.pointSize: rootWindow.font.pointSize * 0.85
+                                    Layout.fillWidth: true
+                                }
+
+                                // MUTE BUTTON
                                 Button {
                                     text: qsTr("Mute")
                                     enabled: currentViewportIndex >= 0 ? Utils.currentLayout().get(currentViewportIndex).hasAudio : false
@@ -482,9 +617,10 @@ FocusScope {
                                     }
                                 }
 
-
+                                // SPLIT STREAM CONFIG - ONLY FOR PRIMARY CELLS
                                 GroupBox {
-                                    title: qsTr("Split Stream")
+                                    visible: viewportLayout.isPrimaryCell
+                                    title: qsTr("Split Stream Config")
                                     palette.windowText: "white"
 
                                     Layout.fillWidth: true
@@ -493,70 +629,9 @@ FocusScope {
                                         anchors.fill: parent
                                         spacing: 8
 
-                                        // Source Type Selector
+                                        // Split Direction
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            spacing: 4
-
-                                            Text {
-                                                text: qsTr("Source Type:")
-                                                color: "white"
-                                                Layout.preferredWidth: 100
-                                            }
-
-                                            ComboBox {
-                                                id: sourceTypeCombo
-                                                Layout.fillWidth: true
-
-                                                model: [qsTr("Url"), qsTr("Parent Cell")]
-                                                currentIndex: enabled ? Utils.currentModel().get(currentViewportIndex).sourceType : 0
-
-                                                onActivated: {
-                                                    Utils.currentModel().get(currentViewportIndex).sourceType = currentIndex;
-                                                }
-                                            }
-                                        }
-
-                                        // Parent Cell Selector (visible only when ParentCell is selected)
-                                        RowLayout {
-                                            Layout.fillWidth: true
-                                            visible: sourceTypeCombo.currentIndex === 1
-                                            spacing: 4
-
-                                            Text {
-                                                text: qsTr("Parent Cell:")
-                                                color: "white"
-                                                Layout.preferredWidth: 100
-                                            }
-
-                                            ComboBox {
-                                                id: parentCellCombo
-                                                Layout.fillWidth: true
-
-                                                model: {
-                                                    var count = Utils.currentModel().count;
-                                                    var items = [];
-                                                    for (var i = 0; i < count; i++) {
-                                                        items.push(qsTr("Cell #%1").arg(i));
-                                                    }
-                                                    return items;
-                                                }
-
-                                                currentIndex: {
-                                                    var idx = enabled ? Utils.currentModel().get(currentViewportIndex).parentCellIndex : -1;
-                                                    return idx >= 0 && idx < model.length ? idx : 0;
-                                                }
-
-                                                onActivated: {
-                                                    Utils.currentModel().get(currentViewportIndex).parentCellIndex = currentIndex;
-                                                }
-                                            }
-                                        }
-
-                                        // Split Direction Selector
-                                        RowLayout {
-                                            Layout.fillWidth: true
-                                            visible: sourceTypeCombo.currentIndex === 1
                                             spacing: 4
 
                                             Text {
@@ -569,22 +644,23 @@ FocusScope {
                                                 Layout.fillWidth: true
 
                                                 model: [qsTr("Horizontal"), qsTr("Vertical")]
-                                                currentIndex: enabled ? Utils.currentModel().get(currentViewportIndex).splitDirection : 1
+                                                currentIndex: viewportLayout.enabled && viewportLayout.currentItem ? viewportLayout.currentItem.splitDirection : 1
 
                                                 onActivated: {
-                                                    Utils.currentModel().get(currentViewportIndex).splitDirection = currentIndex;
+                                                    if (viewportLayout.currentItem) {
+                                                        viewportLayout.currentItem.splitDirection = currentIndex;
+                                                    }
                                                 }
                                             }
                                         }
 
-                                        // Split Count
+                                        // Lens Count
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            visible: sourceTypeCombo.currentIndex === 1
                                             spacing: 4
 
                                             Text {
-                                                text: qsTr("Split Count:")
+                                                text: qsTr("Lens Count:")
                                                 color: "white"
                                                 Layout.preferredWidth: 100
                                             }
@@ -593,43 +669,14 @@ FocusScope {
                                                 Layout.fillWidth: true
                                                 from: 1
                                                 to: 16
-                                                value: enabled ? Utils.currentModel().get(currentViewportIndex).splitCount : 1
+                                                value: viewportLayout.enabled && viewportLayout.currentItem ? viewportLayout.currentItem.splitCount : 1
 
                                                 onValueModified: {
-                                                    Utils.currentModel().get(currentViewportIndex).splitCount = value;
+                                                    if (viewportLayout.currentItem) {
+                                                        viewportLayout.currentItem.splitCount = value;
+                                                    }
                                                 }
                                             }
-                                        }
-
-                                        // Display Index
-                                        RowLayout {
-                                            Layout.fillWidth: true
-                                            visible: sourceTypeCombo.currentIndex === 1
-                                            spacing: 4
-
-                                            Text {
-                                                text: qsTr("Display Index:")
-                                                color: "white"
-                                                Layout.preferredWidth: 100
-                                            }
-
-                                            SpinBox {
-                                                Layout.fillWidth: true
-                                                from: 0
-                                                to: 16
-                                                value: enabled ? Utils.currentModel().get(currentViewportIndex).displayIndex : 0
-
-                                                onValueModified: {
-                                                    Utils.currentModel().get(currentViewportIndex).displayIndex = value;
-                                                }
-                                            }
-                                        }
-
-                                        Text {
-                                            text: qsTr("0 = Full stream\n1+ = Specific lens")
-                                            color: "#cccccc"
-                                            font.pointSize: rootWindow.font.pointSize * 0.85
-                                            Layout.fillWidth: true
                                         }
                                     }
                                 }

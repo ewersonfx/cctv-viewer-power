@@ -266,89 +266,77 @@
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="461"/>
-        <location filename="../src/SideBar.qml" line="511"/>
-        <location filename="../src/SideBar.qml" line="461"/>
-        <location filename="../src/SideBar.qml" line="511"/>
+        <location filename="../src/SideBar.qml" line="479"/>
+        <location filename="../src/SideBar.qml" line="492"/>
+        <location filename="../src/SideBar.qml" line="479"/>
+        <location filename="../src/SideBar.qml" line="492"/>
         <source>Url</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="487"/>
-        <location filename="../src/SideBar.qml" line="487"/>
-        <source>Split Stream</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/SideBar.qml" line="502"/>
-        <location filename="../src/SideBar.qml" line="502"/>
+        <location filename="../src/SideBar.qml" line="470"/>
+        <location filename="../src/SideBar.qml" line="470"/>
         <source>Source Type:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="511"/>
-        <location filename="../src/SideBar.qml" line="511"/>
+        <location filename="../src/SideBar.qml" line="479"/>
+        <location filename="../src/SideBar.qml" line="479"/>
         <source>Parent Cell</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="527"/>
-        <location filename="../src/SideBar.qml" line="527"/>
+        <location filename="../src/SideBar.qml" line="511"/>
+        <location filename="../src/SideBar.qml" line="511"/>
         <source>Parent Cell:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="540"/>
-        <location filename="../src/SideBar.qml" line="540"/>
+        <location filename="../src/SideBar.qml" line="527"/>
+        <location filename="../src/SideBar.qml" line="527"/>
         <source>Cell #%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="563"/>
-        <location filename="../src/SideBar.qml" line="563"/>
+        <location filename="../src/SideBar.qml" line="638"/>
+        <location filename="../src/SideBar.qml" line="638"/>
         <source>Split Dir:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="571"/>
-        <location filename="../src/SideBar.qml" line="571"/>
+        <location filename="../src/SideBar.qml" line="646"/>
+        <location filename="../src/SideBar.qml" line="646"/>
         <source>Horizontal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="571"/>
-        <location filename="../src/SideBar.qml" line="571"/>
+        <location filename="../src/SideBar.qml" line="646"/>
+        <location filename="../src/SideBar.qml" line="646"/>
         <source>Vertical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="587"/>
-        <location filename="../src/SideBar.qml" line="587"/>
-        <source>Split Count:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/SideBar.qml" line="611"/>
-        <location filename="../src/SideBar.qml" line="611"/>
+        <location filename="../src/SideBar.qml" line="576"/>
+        <location filename="../src/SideBar.qml" line="576"/>
         <source>Display Index:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="629"/>
-        <location filename="../src/SideBar.qml" line="629"/>
+        <location filename="../src/SideBar.qml" line="597"/>
+        <location filename="../src/SideBar.qml" line="597"/>
         <source>0 = Full stream
 1+ = Specific lens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="641"/>
-        <location filename="../src/SideBar.qml" line="641"/>
+        <location filename="../src/SideBar.qml" line="688"/>
+        <location filename="../src/SideBar.qml" line="688"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="727"/>
-        <location filename="../src/SideBar.qml" line="727"/>
+        <location filename="../src/SideBar.qml" line="774"/>
+        <location filename="../src/SideBar.qml" line="774"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -366,57 +354,69 @@
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="470"/>
-        <location filename="../src/SideBar.qml" line="470"/>
+        <location filename="../src/SideBar.qml" line="605"/>
+        <location filename="../src/SideBar.qml" line="605"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="683"/>
-        <location filename="../src/SideBar.qml" line="683"/>
+        <location filename="../src/SideBar.qml" line="623"/>
+        <location filename="../src/SideBar.qml" line="623"/>
+        <source>Split Stream Config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="663"/>
+        <location filename="../src/SideBar.qml" line="663"/>
+        <source>Lens Count:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="730"/>
+        <location filename="../src/SideBar.qml" line="730"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="727"/>
-        <location filename="../src/SideBar.qml" line="727"/>
+        <location filename="../src/SideBar.qml" line="774"/>
+        <location filename="../src/SideBar.qml" line="774"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="746"/>
-        <location filename="../src/SideBar.qml" line="746"/>
+        <location filename="../src/SideBar.qml" line="793"/>
+        <location filename="../src/SideBar.qml" line="793"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="748"/>
-        <location filename="../src/SideBar.qml" line="748"/>
+        <location filename="../src/SideBar.qml" line="795"/>
+        <location filename="../src/SideBar.qml" line="795"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="749"/>
-        <location filename="../src/SideBar.qml" line="749"/>
+        <location filename="../src/SideBar.qml" line="796"/>
+        <location filename="../src/SideBar.qml" line="796"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="759"/>
-        <location filename="../src/SideBar.qml" line="759"/>
+        <location filename="../src/SideBar.qml" line="806"/>
+        <location filename="../src/SideBar.qml" line="806"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="772"/>
-        <location filename="../src/SideBar.qml" line="772"/>
+        <location filename="../src/SideBar.qml" line="819"/>
+        <location filename="../src/SideBar.qml" line="819"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="772"/>
-        <location filename="../src/SideBar.qml" line="772"/>
+        <location filename="../src/SideBar.qml" line="819"/>
+        <location filename="../src/SideBar.qml" line="819"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>
