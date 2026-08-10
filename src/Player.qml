@@ -9,6 +9,11 @@ FocusScope {
     property string color: "black"
 
     property var avOptions: ({})
+    
+    // Split stream properties
+    property int cropSourceWidth: 0
+    property int cropSourceHeight: 0
+    property var cropRect: ({"x": 0, "y": 0, "width": 0, "height": 0})
 
     property alias loops: qmlAvPlayer.loops
     property alias source: qmlAvPlayer.source
@@ -50,11 +55,29 @@ FocusScope {
         border.color: "#101010"
         anchors.fill: parent
 
-        VideoOutput {
-            id: videoOutput
-
-            source: qmlAvPlayer
+        // Crop container - clips the video output based on cropRect
+        Rectangle {
+            id: cropContainer
+            
+            clip: (cropRect.width > 0 && cropRect.height > 0)
             anchors.fill: parent
+            color: root.color
+            
+            // Scale factor from source media to display
+            readonly property real scaleX: (cropSourceWidth > 0) ? parent.width / cropSourceWidth : 1.0
+            readonly property real scaleY: (cropSourceHeight > 0) ? parent.height / cropSourceHeight : 1.0
+
+            VideoOutput {
+                id: videoOutput
+
+                source: qmlAvPlayer
+                
+                // Position and size based on crop rectangle
+                x: (cropRect.width > 0) ? -cropRect.x * cropContainer.scaleX : 0
+                y: (cropRect.height > 0) ? -cropRect.y * cropContainer.scaleY : 0
+                width: (cropRect.width > 0) ? cropSourceWidth * cropContainer.scaleX : parent.width
+                height: (cropRect.height > 0) ? cropSourceHeight * cropContainer.scaleY : parent.height
+            }
         }
 
 //        Rectangle {

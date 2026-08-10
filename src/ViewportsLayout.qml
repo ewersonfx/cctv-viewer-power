@@ -378,6 +378,52 @@ FocusScope {
                         property int rowSpan: model.rowSpan
                         property real volume: model.volume
                         property var avFormatOptions: model.avFormatOptions
+                        
+                        // Split stream properties
+                        property int sourceType: model.sourceType
+                        property int parentCellIndex: model.parentCellIndex
+                        property int splitDirection: model.splitDirection
+                        property int splitCount: model.splitCount
+                        property int displayIndex: model.displayIndex
+                        
+                        // Resolved URL (either direct or from parent cell)
+                        property url resolvedUrl: {
+                            if (sourceType === 1) { // ParentCell
+                                if (parentCellIndex >= 0 && parentCellIndex < model.count) {
+                                    var parentItem = root.get(parentCellIndex);
+                                    return parentItem ? parentItem.url : "";
+                                }
+                            }
+                            return url;
+                        }
+                        
+                        // Calculate crop rectangle for split video
+                        // Returns {x, y, width, height} in normalized coordinates (0.0-1.0)
+                        property var cropRect: {
+                            if (displayIndex <= 0 || splitCount <= 1) {
+                                return {"x": 0, "y": 0, "width": 0, "height": 0};
+                            }
+                            
+                            if (splitDirection === 0) { // Horizontal split
+                                var partWidth = 1.0 / splitCount;
+                                var xOffset = (displayIndex - 1) * partWidth;
+                                return {
+                                    "x": xOffset,
+                                    "y": 0,
+                                    "width": partWidth,
+                                    "height": 1.0
+                                };
+                            } else { // Vertical split (displayIndex - 1)
+                                var partHeight = 1.0 / splitCount;
+                                var yOffset = (displayIndex - 1) * partHeight;
+                                return {
+                                    "x": 0,
+                                    "y": yOffset,
+                                    "width": 1.0,
+                                    "height": partHeight
+                                };
+                            }
+                        }
 
                         property int topIndex: spanningIndex(viewport.column + viewport.cursorColumnOffset,
                                                              Number(viewport.row - 1).clamp(0, root.size.height - 1))
@@ -430,10 +476,15 @@ FocusScope {
                             id: player
 
                             color: root.color
-                            source: viewport.url
+                            source: d2.resolvedUrl
                             volume: Math.max(viewport.volume, root.fullScreenIndex === index && viewportSettings.unmuteWhenFullScreen)
                             avOptions: viewport.avFormatOptions
                             loops: MediaPlayer.Infinite
+                            
+                            // Split stream crop properties
+                            cropSourceWidth: 1920  // TODO: Get actual resolution from QmlAVPlayer
+                            cropSourceHeight: 1080
+                            cropRect: d2.cropRect
                             
                             // Apply zoom transformation when zoom is enabled
                             scale: viewport.zoomEnabled ? viewport.zoomScale : 1.0
