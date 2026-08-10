@@ -483,6 +483,157 @@ FocusScope {
                                 }
 
 
+                                GroupBox {
+                                    title: qsTr("Split Stream")
+                                    palette.windowText: "white"
+
+                                    Layout.fillWidth: true
+
+                                    ColumnLayout {
+                                        anchors.fill: parent
+                                        spacing: 8
+
+                                        // Source Type Selector
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 4
+
+                                            Text {
+                                                text: qsTr("Source Type:")
+                                                color: "white"
+                                                Layout.preferredWidth: 100
+                                            }
+
+                                            ComboBox {
+                                                id: sourceTypeCombo
+                                                Layout.fillWidth: true
+
+                                                model: [qsTr("Url"), qsTr("Parent Cell")]
+                                                currentIndex: enabled ? Utils.currentModel().get(currentViewportIndex).sourceType : 0
+
+                                                onActivated: {
+                                                    Utils.currentModel().get(currentViewportIndex).sourceType = currentIndex;
+                                                }
+                                            }
+                                        }
+
+                                        // Parent Cell Selector (visible only when ParentCell is selected)
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            visible: sourceTypeCombo.currentIndex === 1
+                                            spacing: 4
+
+                                            Text {
+                                                text: qsTr("Parent Cell:")
+                                                color: "white"
+                                                Layout.preferredWidth: 100
+                                            }
+
+                                            ComboBox {
+                                                id: parentCellCombo
+                                                Layout.fillWidth: true
+
+                                                model: {
+                                                    var count = Utils.currentModel().count;
+                                                    var items = [];
+                                                    for (var i = 0; i < count; i++) {
+                                                        items.push(qsTr("Cell #%1").arg(i));
+                                                    }
+                                                    return items;
+                                                }
+
+                                                currentIndex: {
+                                                    var idx = enabled ? Utils.currentModel().get(currentViewportIndex).parentCellIndex : -1;
+                                                    return idx >= 0 && idx < model.length ? idx : 0;
+                                                }
+
+                                                onActivated: {
+                                                    Utils.currentModel().get(currentViewportIndex).parentCellIndex = currentIndex;
+                                                }
+                                            }
+                                        }
+
+                                        // Split Direction Selector
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            visible: sourceTypeCombo.currentIndex === 1
+                                            spacing: 4
+
+                                            Text {
+                                                text: qsTr("Split Dir:")
+                                                color: "white"
+                                                Layout.preferredWidth: 100
+                                            }
+
+                                            ComboBox {
+                                                Layout.fillWidth: true
+
+                                                model: [qsTr("Horizontal"), qsTr("Vertical")]
+                                                currentIndex: enabled ? Utils.currentModel().get(currentViewportIndex).splitDirection : 1
+
+                                                onActivated: {
+                                                    Utils.currentModel().get(currentViewportIndex).splitDirection = currentIndex;
+                                                }
+                                            }
+                                        }
+
+                                        // Split Count
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            visible: sourceTypeCombo.currentIndex === 1
+                                            spacing: 4
+
+                                            Text {
+                                                text: qsTr("Split Count:")
+                                                color: "white"
+                                                Layout.preferredWidth: 100
+                                            }
+
+                                            SpinBox {
+                                                Layout.fillWidth: true
+                                                from: 1
+                                                to: 16
+                                                value: enabled ? Utils.currentModel().get(currentViewportIndex).splitCount : 1
+
+                                                onValueModified: {
+                                                    Utils.currentModel().get(currentViewportIndex).splitCount = value;
+                                                }
+                                            }
+                                        }
+
+                                        // Display Index
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            visible: sourceTypeCombo.currentIndex === 1
+                                            spacing: 4
+
+                                            Text {
+                                                text: qsTr("Display Index:")
+                                                color: "white"
+                                                Layout.preferredWidth: 100
+                                            }
+
+                                            SpinBox {
+                                                Layout.fillWidth: true
+                                                from: 0
+                                                to: 16
+                                                value: enabled ? Utils.currentModel().get(currentViewportIndex).displayIndex : 0
+
+                                                onValueModified: {
+                                                    Utils.currentModel().get(currentViewportIndex).displayIndex = value;
+                                                }
+                                            }
+                                        }
+
+                                        Text {
+                                            text: qsTr("0 = Full stream\n1+ = Specific lens")
+                                            color: "#cccccc"
+                                            font.pointSize: rootWindow.font.pointSize * 0.85
+                                            Layout.fillWidth: true
+                                        }
+                                    }
+                                }
+
                                 ColumnLayout {
                                     Layout.fillWidth: true
 

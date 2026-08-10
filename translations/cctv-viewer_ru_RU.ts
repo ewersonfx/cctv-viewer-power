@@ -39,12 +39,10 @@
     <message>
         <location filename="../src/Player.qml" line="120"/>
         <location filename="../src/Player.qml" line="120"/>
-        <location filename="../src/Player.qml" line="120"/>
         <source>No media</source>
         <translation>Нет источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="123"/>
         <location filename="../src/Player.qml" line="123"/>
         <location filename="../src/Player.qml" line="123"/>
         <source>Loading...</source>
@@ -53,12 +51,10 @@
     <message>
         <location filename="../src/Player.qml" line="126"/>
         <location filename="../src/Player.qml" line="126"/>
-        <location filename="../src/Player.qml" line="126"/>
         <source>Loaded</source>
         <translation>Загружено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="131"/>
         <location filename="../src/Player.qml" line="131"/>
         <location filename="../src/Player.qml" line="131"/>
         <source>Stalled</source>
@@ -67,19 +63,16 @@
     <message>
         <location filename="../src/Player.qml" line="136"/>
         <location filename="../src/Player.qml" line="136"/>
-        <location filename="../src/Player.qml" line="136"/>
         <source>End of media</source>
         <translation>Конец источника</translation>
     </message>
     <message>
         <location filename="../src/Player.qml" line="139"/>
         <location filename="../src/Player.qml" line="139"/>
-        <location filename="../src/Player.qml" line="139"/>
         <source>Error!</source>
         <translation>Ошибка!</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="147"/>
         <location filename="../src/Player.qml" line="147"/>
         <location filename="../src/Player.qml" line="147"/>
         <source>Buffering %1%</source>
@@ -98,13 +91,10 @@
     <message>
         <location filename="../src/RootWindow.qml" line="15"/>
         <location filename="../src/RootWindow.qml" line="15"/>
-        <location filename="../src/RootWindow.qml" line="15"/>
         <source>CCTV Viewer</source>
         <translation>CCTV Viewer</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="89"/>
-        <location filename="../src/RootWindow.qml" line="204"/>
         <location filename="../src/RootWindow.qml" line="89"/>
         <location filename="../src/RootWindow.qml" line="204"/>
         <location filename="../src/RootWindow.qml" line="89"/>
@@ -115,19 +105,16 @@
     <message>
         <location filename="../src/RootWindow.qml" line="294"/>
         <location filename="../src/RootWindow.qml" line="294"/>
-        <location filename="../src/RootWindow.qml" line="294"/>
         <source>Already running!</source>
         <translation>Уже запущено!</translation>
     </message>
     <message>
         <location filename="../src/RootWindow.qml" line="296"/>
         <location filename="../src/RootWindow.qml" line="296"/>
-        <location filename="../src/RootWindow.qml" line="296"/>
         <source>The application is already running!</source>
         <translation>Приложение уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="297"/>
         <location filename="../src/RootWindow.qml" line="297"/>
         <location filename="../src/RootWindow.qml" line="297"/>
         <source>Go to the first instance and allow multiple instances of the app to run in Settings.</source>
@@ -139,12 +126,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="8"/>
         <location filename="../src/SettingsDialog.qml" line="8"/>
-        <location filename="../src/SettingsDialog.qml" line="8"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="23"/>
         <location filename="../src/SettingsDialog.qml" line="23"/>
         <location filename="../src/SettingsDialog.qml" line="23"/>
         <source>General</source>
@@ -153,12 +138,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="34"/>
         <location filename="../src/SettingsDialog.qml" line="34"/>
-        <location filename="../src/SettingsDialog.qml" line="34"/>
         <source>Allow running multiple application instances</source>
         <translation>Разрешить запуск нескольких экземпляров приложения</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="40"/>
         <location filename="../src/SettingsDialog.qml" line="40"/>
         <location filename="../src/SettingsDialog.qml" line="40"/>
         <source>Automatically collapse sidebar</source>
@@ -167,12 +150,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="46"/>
         <location filename="../src/SettingsDialog.qml" line="46"/>
-        <location filename="../src/SettingsDialog.qml" line="46"/>
         <source>View</source>
         <translation>Вид</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="56"/>
         <location filename="../src/SettingsDialog.qml" line="56"/>
         <location filename="../src/SettingsDialog.qml" line="56"/>
         <source>Show preset indicator</source>
@@ -181,12 +162,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="62"/>
         <location filename="../src/SettingsDialog.qml" line="62"/>
-        <location filename="../src/SettingsDialog.qml" line="62"/>
         <source>Hide cursor in full screen mode</source>
         <translation>Скрывать курсор в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="68"/>
         <location filename="../src/SettingsDialog.qml" line="68"/>
         <location filename="../src/SettingsDialog.qml" line="68"/>
         <source>Viewport</source>
@@ -195,12 +174,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="78"/>
         <location filename="../src/SettingsDialog.qml" line="78"/>
-        <location filename="../src/SettingsDialog.qml" line="78"/>
         <source>Unmute when the viewport is in full screen mode</source>
         <translation>Включить звук, когда вьюпорт находится в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="82"/>
         <location filename="../src/SettingsDialog.qml" line="82"/>
         <location filename="../src/SettingsDialog.qml" line="82"/>
         <source>Default FFmpeg options</source>
@@ -209,12 +186,10 @@
     <message>
         <location filename="../src/SettingsDialog.qml" line="96"/>
         <location filename="../src/SettingsDialog.qml" line="96"/>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="109"/>
         <location filename="../src/SettingsDialog.qml" line="109"/>
         <location filename="../src/SettingsDialog.qml" line="109"/>
         <source>Run presets carousel with interval (sec.):</source>
@@ -226,12 +201,10 @@
     <message>
         <location filename="../src/SideBar.qml" line="217"/>
         <location filename="../src/SideBar.qml" line="217"/>
-        <location filename="../src/SideBar.qml" line="217"/>
         <source>Tools</source>
         <translation>Инструменты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="225"/>
         <location filename="../src/SideBar.qml" line="225"/>
         <location filename="../src/SideBar.qml" line="225"/>
         <source>Window division</source>
@@ -240,12 +213,10 @@
     <message>
         <location filename="../src/SideBar.qml" line="269"/>
         <location filename="../src/SideBar.qml" line="269"/>
-        <location filename="../src/SideBar.qml" line="269"/>
         <source>Error reading configuration!</source>
         <translation>Ошибка чтения конфигурации!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="321"/>
         <location filename="../src/SideBar.qml" line="321"/>
         <location filename="../src/SideBar.qml" line="321"/>
         <source>Press and hold to enter edit mode</source>
@@ -255,12 +226,10 @@
     <message>
         <location filename="../src/SideBar.qml" line="352"/>
         <location filename="../src/SideBar.qml" line="352"/>
-        <location filename="../src/SideBar.qml" line="352"/>
         <source>x</source>
         <translation>х</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="367"/>
         <location filename="../src/SideBar.qml" line="367"/>
         <location filename="../src/SideBar.qml" line="367"/>
         <source>Geometry</source>
@@ -269,12 +238,10 @@
     <message>
         <location filename="../src/SideBar.qml" line="401"/>
         <location filename="../src/SideBar.qml" line="401"/>
-        <location filename="../src/SideBar.qml" line="401"/>
         <source>Full Screen</source>
         <translation>Полноэкранный режим</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="413"/>
         <location filename="../src/SideBar.qml" line="413"/>
         <location filename="../src/SideBar.qml" line="413"/>
         <source>Other</source>
@@ -283,12 +250,10 @@
     <message>
         <location filename="../src/SideBar.qml" line="422"/>
         <location filename="../src/SideBar.qml" line="422"/>
-        <location filename="../src/SideBar.qml" line="422"/>
         <source>Merging cells</source>
         <translation>Объединение ячеек</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="436"/>
         <location filename="../src/SideBar.qml" line="436"/>
         <location filename="../src/SideBar.qml" line="436"/>
         <source>Viewport%1</source>
@@ -297,34 +262,98 @@
     <message>
         <location filename="../src/SideBar.qml" line="436"/>
         <location filename="../src/SideBar.qml" line="436"/>
-        <location filename="../src/SideBar.qml" line="436"/>
         <source> #%1</source>
         <translation> №%1</translation>
     </message>
     <message>
         <location filename="../src/SideBar.qml" line="461"/>
+        <location filename="../src/SideBar.qml" line="511"/>
         <location filename="../src/SideBar.qml" line="461"/>
-        <location filename="../src/SideBar.qml" line="461"/>
+        <location filename="../src/SideBar.qml" line="511"/>
         <source>Url</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="490"/>
-        <location filename="../src/SideBar.qml" line="490"/>
-        <location filename="../src/SideBar.qml" line="490"/>
+        <location filename="../src/SideBar.qml" line="487"/>
+        <location filename="../src/SideBar.qml" line="487"/>
+        <source>Split Stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="502"/>
+        <location filename="../src/SideBar.qml" line="502"/>
+        <source>Source Type:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="511"/>
+        <location filename="../src/SideBar.qml" line="511"/>
+        <source>Parent Cell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="527"/>
+        <location filename="../src/SideBar.qml" line="527"/>
+        <source>Parent Cell:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="540"/>
+        <location filename="../src/SideBar.qml" line="540"/>
+        <source>Cell #%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="563"/>
+        <location filename="../src/SideBar.qml" line="563"/>
+        <source>Split Dir:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="571"/>
+        <location filename="../src/SideBar.qml" line="571"/>
+        <source>Horizontal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="571"/>
+        <location filename="../src/SideBar.qml" line="571"/>
+        <source>Vertical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="587"/>
+        <location filename="../src/SideBar.qml" line="587"/>
+        <source>Split Count:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="611"/>
+        <location filename="../src/SideBar.qml" line="611"/>
+        <source>Display Index:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="629"/>
+        <location filename="../src/SideBar.qml" line="629"/>
+        <source>0 = Full stream
+1+ = Specific lens</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="641"/>
+        <location filename="../src/SideBar.qml" line="641"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="576"/>
-        <location filename="../src/SideBar.qml" line="576"/>
-        <location filename="../src/SideBar.qml" line="576"/>
+        <location filename="../src/SideBar.qml" line="727"/>
+        <location filename="../src/SideBar.qml" line="727"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="448"/>
         <location filename="../src/SideBar.qml" line="448"/>
         <location filename="../src/SideBar.qml" line="448"/>
         <source>Select viewport!</source>
@@ -333,71 +362,61 @@
     <message>
         <location filename="../src/SideBar.qml" line="186"/>
         <location filename="../src/SideBar.qml" line="186"/>
-        <location filename="../src/SideBar.qml" line="186"/>
         <source>Copied to clipboard</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
         <location filename="../src/SideBar.qml" line="470"/>
         <location filename="../src/SideBar.qml" line="470"/>
-        <location filename="../src/SideBar.qml" line="470"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="532"/>
-        <location filename="../src/SideBar.qml" line="532"/>
-        <location filename="../src/SideBar.qml" line="532"/>
+        <location filename="../src/SideBar.qml" line="683"/>
+        <location filename="../src/SideBar.qml" line="683"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="576"/>
-        <location filename="../src/SideBar.qml" line="576"/>
-        <location filename="../src/SideBar.qml" line="576"/>
+        <location filename="../src/SideBar.qml" line="727"/>
+        <location filename="../src/SideBar.qml" line="727"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="595"/>
-        <location filename="../src/SideBar.qml" line="595"/>
-        <location filename="../src/SideBar.qml" line="595"/>
+        <location filename="../src/SideBar.qml" line="746"/>
+        <location filename="../src/SideBar.qml" line="746"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="597"/>
-        <location filename="../src/SideBar.qml" line="597"/>
-        <location filename="../src/SideBar.qml" line="597"/>
+        <location filename="../src/SideBar.qml" line="748"/>
+        <location filename="../src/SideBar.qml" line="748"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="598"/>
-        <location filename="../src/SideBar.qml" line="598"/>
-        <location filename="../src/SideBar.qml" line="598"/>
+        <location filename="../src/SideBar.qml" line="749"/>
+        <location filename="../src/SideBar.qml" line="749"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="608"/>
-        <location filename="../src/SideBar.qml" line="608"/>
-        <location filename="../src/SideBar.qml" line="608"/>
+        <location filename="../src/SideBar.qml" line="759"/>
+        <location filename="../src/SideBar.qml" line="759"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="621"/>
-        <location filename="../src/SideBar.qml" line="621"/>
-        <location filename="../src/SideBar.qml" line="621"/>
+        <location filename="../src/SideBar.qml" line="772"/>
+        <location filename="../src/SideBar.qml" line="772"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="621"/>
-        <location filename="../src/SideBar.qml" line="621"/>
-        <location filename="../src/SideBar.qml" line="621"/>
+        <location filename="../src/SideBar.qml" line="772"/>
+        <location filename="../src/SideBar.qml" line="772"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>
@@ -407,7 +426,6 @@
     <message>
         <location filename="../src/SideBarItem.qml" line="90"/>
         <location filename="../src/SideBarItem.qml" line="90"/>
-        <location filename="../src/SideBarItem.qml" line="90"/>
         <source>Error reading configuration!</source>
         <translation>Ошибка чтения конфигурации!</translation>
     </message>
@@ -415,7 +433,6 @@
 <context>
     <name>ViewportsLayout</name>
     <message>
-        <location filename="../src/ViewportsLayout.qml" line="280"/>
         <location filename="../src/ViewportsLayout.qml" line="280"/>
         <location filename="../src/ViewportsLayout.qml" line="280"/>
         <source>F</source>
