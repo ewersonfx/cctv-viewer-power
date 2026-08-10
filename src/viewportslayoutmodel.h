@@ -21,12 +21,29 @@ public:
     };
     Q_ENUM(Visible)
 
+    enum class SourceType {
+        Url = 0,
+        ParentCell = 1
+    };
+    Q_ENUM(SourceType)
+
+    enum class SplitDirection {
+        Horizontal = 0,
+        Vertical = 1
+    };
+    Q_ENUM(SplitDirection)
+
     QMLAV_PROPERTY(QString, url, setUrl, urlChanged);
     QMLAV_PROPERTY(int, rowSpan, setRowSpan, rowSpanChanged) = 1;
     QMLAV_PROPERTY(int, columnSpan, setColumnSpan, columnSpanChanged) = 1;
     QMLAV_PROPERTY(ViewportsLayoutItem::Visible, visible, setVisible, visibleChanged) = Visible::Visible;
     QMLAV_PROPERTY(QVariant, volume, setVolume, volumeChanged) = 0.0;
     QMLAV_PROPERTY(QVariantMap, avFormatOptions, setAVFormatOptions, avFormatOptionsChanged);
+    QMLAV_PROPERTY(ViewportsLayoutItem::SourceType, sourceType, setSourceType, sourceTypeChanged) = SourceType::Url;
+    QMLAV_PROPERTY(int, parentCellIndex, setParentCellIndex, parentCellIndexChanged) = -1;
+    QMLAV_PROPERTY(ViewportsLayoutItem::SplitDirection, splitDirection, setSplitDirection, splitDirectionChanged) = SplitDirection::Vertical;
+    QMLAV_PROPERTY(int, splitCount, setSplitCount, splitCountChanged) = 1;
+    QMLAV_PROPERTY(int, displayIndex, setDisplayIndex, displayIndexChanged) = 0;
 
 public:
     explicit ViewportsLayoutItem(QObject *parent = nullptr);

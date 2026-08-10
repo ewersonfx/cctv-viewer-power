@@ -139,6 +139,22 @@ normalize:
             item->setProperty("rowSpan", rowSpan);
             item->setProperty("visible", static_cast<int>(ViewportsLayoutItem::Visible::Visible));
             item->setProperty("volume", clamp(item->property("volume").toDouble(), 0.0, 1.0));
+            
+            // Validate split properties
+            int splitCount = clamp(item->property("splitCount").toInt(), 1, 16);
+            int displayIndex = clamp(item->property("displayIndex").toInt(), 0, splitCount);
+            int parentCellIndex = item->property("parentCellIndex").toInt();
+
+            item->setProperty("splitCount", splitCount);
+            item->setProperty("displayIndex", displayIndex);
+            
+            // If sourceType is ParentCell, ensure parentCellIndex is valid
+            int sourceType = item->property("sourceType").toInt();
+            if (sourceType == static_cast<int>(ViewportsLayoutItem::SourceType::ParentCell)) {
+                if (parentCellIndex < 0 || parentCellIndex >= m_items.size()) {
+                    item->setProperty("sourceType", static_cast<int>(ViewportsLayoutItem::SourceType::Url));
+                }
+            }
         }
     }
 

@@ -5,7 +5,7 @@ set(VER_MIN 1)
 set(VER_PAT 9)
 set(REL_STATUS "alpha")
 
-set(APP_NAME "CCTV Viewer")
+set(APP_NAME "CCTV Viewer Power")
 set(ORG_NAME "CCTV Viewer")
 set(ORG_DOMAIN "cctv-viewer.org")
 
