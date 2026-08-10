@@ -63,9 +63,13 @@ FocusScope {
             anchors.fill: parent
             color: root.color
             
+            // Use actual video resolution from QmlAVPlayer, fallback to provided cropSourceWidth/Height
+            readonly property real sourceWidth: (cropSourceWidth > 0) ? cropSourceWidth : qmlAvPlayer.videoWidth
+            readonly property real sourceHeight: (cropSourceHeight > 0) ? cropSourceHeight : qmlAvPlayer.videoHeight
+            
             // Scale factor from source media to display
-            readonly property real scaleX: (cropSourceWidth > 0) ? parent.width / cropSourceWidth : 1.0
-            readonly property real scaleY: (cropSourceHeight > 0) ? parent.height / cropSourceHeight : 1.0
+            readonly property real scaleX: (sourceWidth > 0) ? parent.width / sourceWidth : 1.0
+            readonly property real scaleY: (sourceHeight > 0) ? parent.height / sourceHeight : 1.0
 
             VideoOutput {
                 id: videoOutput
@@ -73,10 +77,10 @@ FocusScope {
                 source: qmlAvPlayer
                 
                 // Position and size based on crop rectangle
-                x: (cropRect.width > 0) ? -cropRect.x * cropContainer.scaleX : 0
-                y: (cropRect.height > 0) ? -cropRect.y * cropContainer.scaleY : 0
-                width: (cropRect.width > 0) ? cropSourceWidth * cropContainer.scaleX : parent.width
-                height: (cropRect.height > 0) ? cropSourceHeight * cropContainer.scaleY : parent.height
+                x: (cropRect.width > 0) ? -cropRect.x * sourceWidth * cropContainer.scaleX : 0
+                y: (cropRect.height > 0) ? -cropRect.y * sourceHeight * cropContainer.scaleY : 0
+                width: (cropRect.width > 0) ? sourceWidth * cropContainer.scaleX : parent.width
+                height: (cropRect.height > 0) ? sourceHeight * cropContainer.scaleY : parent.height
             }
         }
 

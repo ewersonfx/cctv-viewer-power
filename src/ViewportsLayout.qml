@@ -482,8 +482,8 @@ FocusScope {
                             loops: MediaPlayer.Infinite
                             
                             // Split stream crop properties
-                            cropSourceWidth: 1920  // TODO: Get actual resolution from QmlAVPlayer
-                            cropSourceHeight: 1080
+                            cropSourceWidth: 0  // Uses actual resolution from QmlAVPlayer
+                            cropSourceHeight: 0
                             cropRect: d2.cropRect
                             
                             // Apply zoom transformation when zoom is enabled
