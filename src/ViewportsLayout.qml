@@ -202,6 +202,14 @@ FocusScope {
                     readonly property alias volume: d2.volume
                     readonly property alias avFormatOptions: d2.avFormatOptions
 
+                    // Split stream aliases
+                    readonly property alias sourceType: d2.sourceType
+                    readonly property alias parentCellIndex: d2.parentCellIndex
+                    readonly property alias splitDirection: d2.splitDirection
+                    readonly property alias splitCount: d2.splitCount
+                    readonly property alias displayIndex: d2.displayIndex
+                    readonly property alias playerObject: player.playerObject
+
                     readonly property alias topIndex: d2.topIndex
                     readonly property alias rightIndex: d2.rightIndex
                     readonly property alias bottomIndex: d2.bottomIndex
@@ -386,26 +394,30 @@ FocusScope {
                         property int splitCount: model.splitCount
                         property int displayIndex: model.displayIndex
                         
+                        // Reference to parent viewport when sourceType is ParentCell (1)
+                        readonly property var parentViewport: (sourceType === 1 && parentCellIndex >= 0 && parentCellIndex < repeater.count && parentCellIndex !== model.index) ? root.get(parentCellIndex) : null
+
                         // Resolved URL (either direct or from parent cell)
                         property url resolvedUrl: {
                             if (sourceType === 1) { // ParentCell
-                                if (parentCellIndex >= 0 && parentCellIndex < model.count) {
-                                    var parentItem = root.get(parentCellIndex);
-                                    return parentItem ? parentItem.url : "";
-                                }
+                                return parentViewport ? parentViewport.url : "";
                             }
                             return url;
                         }
                         
+                        // Effective split direction and lens count (reused from parent cell if ParentCell)
+                        readonly property int effectiveSplitDirection: (sourceType === 1 && parentViewport) ? parentViewport.splitDirection : splitDirection
+                        readonly property int effectiveSplitCount: (sourceType === 1 && parentViewport) ? parentViewport.splitCount : splitCount
+
                         // Calculate crop rectangle for split video
                         // Returns {x, y, width, height} in normalized coordinates (0.0-1.0)
                         property var cropRect: {
-                            if (displayIndex <= 0 || splitCount <= 1) {
+                            if (displayIndex <= 0 || effectiveSplitCount <= 1) {
                                 return {"x": 0, "y": 0, "width": 0, "height": 0};
                             }
                             
-                            if (splitDirection === 0) { // Horizontal split
-                                var partWidth = 1.0 / splitCount;
+                            if (effectiveSplitDirection === 0) { // Horizontal split
+                                var partWidth = 1.0 / effectiveSplitCount;
                                 var xOffset = (displayIndex - 1) * partWidth;
                                 return {
                                     "x": xOffset,
@@ -413,8 +425,8 @@ FocusScope {
                                     "width": partWidth,
                                     "height": 1.0
                                 };
-                            } else { // Vertical split (displayIndex - 1)
-                                var partHeight = 1.0 / splitCount;
+                            } else { // Vertical split
+                                var partHeight = 1.0 / effectiveSplitCount;
                                 var yOffset = (displayIndex - 1) * partHeight;
                                 return {
                                     "x": 0,
@@ -476,7 +488,8 @@ FocusScope {
                             id: player
 
                             color: root.color
-                            source: d2.resolvedUrl
+                            externalPlayer: (d2.sourceType === 1 && d2.parentViewport) ? d2.parentViewport.playerObject : null
+                            source: externalPlayer ? "" : d2.resolvedUrl
                             volume: Math.max(viewport.volume, root.fullScreenIndex === index && viewportSettings.unmuteWhenFullScreen)
                             avOptions: viewport.avFormatOptions
                             loops: MediaPlayer.Infinite
@@ -697,7 +710,7 @@ FocusScope {
 
     function mergeCells(testMode) {
         var topLeftIndex = d.indexFromAddress(d.selectionLeft(), d.selectionTop());
-        if (topLeftIndex < 0 || topLeftIndex >= model.count) {
+        if (topLeftIndex < 0 || topLeftIndex >= repeater.count) {
             return false;
         }
         var topLeftElement = model.get(topLeftIndex);

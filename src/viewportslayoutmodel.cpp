@@ -141,20 +141,26 @@ normalize:
             item->setProperty("volume", clamp(item->property("volume").toDouble(), 0.0, 1.0));
             
             // Validate split properties
+            int sourceType = item->property("sourceType").toInt();
             int splitCount = clamp(item->property("splitCount").toInt(), 1, 16);
-            int displayIndex = clamp(item->property("displayIndex").toInt(), 0, splitCount);
             int parentCellIndex = item->property("parentCellIndex").toInt();
 
-            item->setProperty("splitCount", splitCount);
-            item->setProperty("displayIndex", displayIndex);
-            
-            // If sourceType is ParentCell, ensure parentCellIndex is valid
-            int sourceType = item->property("sourceType").toInt();
+            int maxDisplayIndex = splitCount;
             if (sourceType == static_cast<int>(ViewportsLayoutItem::SourceType::ParentCell)) {
-                if (parentCellIndex < 0 || parentCellIndex >= m_items.size()) {
+                if (parentCellIndex >= 0 && parentCellIndex < m_items.size() && parentCellIndex != index) {
+                    auto parentItem = get(parentCellIndex);
+                    if (parentItem) {
+                        maxDisplayIndex = clamp(parentItem->property("splitCount").toInt(), 1, 16);
+                    }
+                } else {
                     item->setProperty("sourceType", static_cast<int>(ViewportsLayoutItem::SourceType::Url));
                 }
             }
+
+            int displayIndex = clamp(item->property("displayIndex").toInt(), 0, maxDisplayIndex);
+
+            item->setProperty("splitCount", splitCount);
+            item->setProperty("displayIndex", displayIndex);
         }
     }
 

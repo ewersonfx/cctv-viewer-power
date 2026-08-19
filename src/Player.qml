@@ -15,15 +15,45 @@ FocusScope {
     property int cropSourceHeight: 0
     property var cropRect: ({"x": 0, "y": 0, "width": 0, "height": 0})
 
+    // External player reference for secondary (Parent Cell) viewports
+    property var externalPlayer: null
+    readonly property alias playerObject: qmlAvPlayer
+
+    readonly property var activePlayer: externalPlayer ? externalPlayer : qmlAvPlayer
+
     property alias loops: qmlAvPlayer.loops
     property alias source: qmlAvPlayer.source
     property alias muted: qmlAvPlayer.muted
     property alias volume: qmlAvPlayer.volume
-    readonly property alias hasAudio: qmlAvPlayer.hasAudio
+    readonly property bool hasAudio: activePlayer ? activePlayer.hasAudio : false
+
+    // Track the previous external player so we can unregister our surface from it
+    property var _previousExternalPlayer: null
+
+    // When switching away from an external player (Parent Cell -> Url),
+    // unregister our video surface from the old player so it stops receiving frames.
+    onExternalPlayerChanged: {
+        // Remove our surface from the previous external player
+        if (_previousExternalPlayer && _previousExternalPlayer !== externalPlayer) {
+            var surface = videoOutput.videoSurface;
+            if (surface) {
+                _previousExternalPlayer.removeVideoSurface(surface);
+            }
+        }
+        _previousExternalPlayer = externalPlayer;
+
+        // If switching to local player with no source, ensure it's cleanly stopped
+        if (!externalPlayer) {
+            if (qmlAvPlayer.source.toString() === "") {
+                qmlAvPlayer.autoPlay = false;
+                qmlAvPlayer.stop();
+            }
+        }
+    }
 
     onVisibleChanged: {
         if (visible) {
-            if (!timer.running) {
+            if (!externalPlayer && !timer.running) {
                 timer.start();
             }
         } else {
@@ -33,7 +63,7 @@ FocusScope {
         }
     }
     Component.onCompleted: {
-        if (visible) {
+        if (visible && !externalPlayer) {
             timer.start();
         }
     }
@@ -44,7 +74,7 @@ FocusScope {
         interval: 50
 
         onTriggered: {
-            if (root.visible) {
+            if (root.visible && !root.externalPlayer) {
                 qmlAvPlayer.autoPlay = true;
             }
         }
@@ -63,24 +93,21 @@ FocusScope {
             anchors.fill: parent
             color: root.color
             
-            // Use actual video resolution from QmlAVPlayer, fallback to provided cropSourceWidth/Height
-            readonly property real sourceWidth: (cropSourceWidth > 0) ? cropSourceWidth : qmlAvPlayer.videoWidth
-            readonly property real sourceHeight: (cropSourceHeight > 0) ? cropSourceHeight : qmlAvPlayer.videoHeight
-            
-            // Scale factor from source media to display
-            readonly property real scaleX: (sourceWidth > 0) ? parent.width / sourceWidth : 1.0
-            readonly property real scaleY: (sourceHeight > 0) ? parent.height / sourceHeight : 1.0
+            readonly property bool hasCrop: cropRect.width > 0 && cropRect.height > 0
 
             VideoOutput {
                 id: videoOutput
 
-                source: qmlAvPlayer
+                source: root.externalPlayer ? root.externalPlayer : qmlAvPlayer
+
+                // Hide when no active media (prevents stale frames from showing)
+                visible: root.activePlayer ? (root.activePlayer.status === MediaPlayer.Buffering || root.activePlayer.status === MediaPlayer.Buffered) : false
                 
                 // Position and size based on crop rectangle
-                x: (cropRect.width > 0) ? -cropRect.x * sourceWidth * cropContainer.scaleX : 0
-                y: (cropRect.height > 0) ? -cropRect.y * sourceHeight * cropContainer.scaleY : 0
-                width: (cropRect.width > 0) ? sourceWidth * cropContainer.scaleX : parent.width
-                height: (cropRect.height > 0) ? sourceHeight * cropContainer.scaleY : parent.height
+                x: cropContainer.hasCrop ? -(cropRect.x / cropRect.width) * parent.width : 0
+                y: cropContainer.hasCrop ? -(cropRect.y / cropRect.height) * parent.height : 0
+                width: cropContainer.hasCrop ? parent.width / cropRect.width : parent.width
+                height: cropContainer.hasCrop ? parent.height / cropRect.height : parent.height
             }
         }
 
@@ -88,7 +115,7 @@ FocusScope {
 //            id: shutter
 
 //            color: root.color
-//            visible: qmlAvPlayer.status !== MediaPlayer.Buffering && qmlAvPlayer.status !== MediaPlayer.Buffered
+//            visible: activePlayer.status !== MediaPlayer.Buffering && activePlayer.status !== MediaPlayer.Buffered
 //            anchors.fill: parent
 //        }
 
@@ -96,8 +123,22 @@ FocusScope {
             id: message
 
             color: "white"
-            visible: qmlAvPlayer.status !== MediaPlayer.Buffered
+            visible: root.activePlayer ? root.activePlayer.status !== MediaPlayer.Buffered : false
             anchors.centerIn: parent
+            text: {
+                if (!root.activePlayer) return "";
+                switch (root.activePlayer.status) {
+                case MediaPlayer.NoMedia: return qsTr("No media");
+                case MediaPlayer.Loading: return qsTr("Loading...");
+                case MediaPlayer.Loaded: return qsTr("Loaded");
+                case MediaPlayer.Buffering: return qsTr("Buffering %1%").arg(Math.round(root.activePlayer.bufferProgress * 100));
+                case MediaPlayer.Stalled: return qsTr("Stalled");
+                case MediaPlayer.Buffered: return "";
+                case MediaPlayer.EndOfMedia: return qsTr("End of media");
+                case MediaPlayer.InvalidMedia: return qsTr("Error!");
+                default: return "";
+                }
+            }
         }
 
         QmlAVPlayer {
@@ -112,39 +153,6 @@ FocusScope {
                 Object.assignDefault(avOptions, layoutsCollectionSettings.toJSValue("defaultAVFormatOptions"));
 
                 return avOptions;
-            }
-
-            onStatusChanged: {
-                switch (status) {
-                case MediaPlayer.NoMedia:
-                    message.text = qsTr("No media");
-                    break;
-                case MediaPlayer.Loading:
-                    message.text = qsTr("Loading...");
-                    break;
-                case MediaPlayer.Loaded:
-                    message.text = qsTr("Loaded");
-                    break;
-                case MediaPlayer.Buffering:
-                    break;
-                case MediaPlayer.Stalled:
-                    message.text = qsTr("Stalled");
-                    break;
-                case MediaPlayer.Buffered:
-                    break;
-                case MediaPlayer.EndOfMedia:
-                    message.text = qsTr("End of media");
-                    break;
-                case MediaPlayer.InvalidMedia:
-                    message.text = qsTr("Error!");
-                    break;
-                case MediaPlayer.UnknownStatus:
-                    break;
-                }
-            }
-
-            onBufferProgressChanged: {
-                message.text = qsTr("Buffering %1\%").arg(Math.round(bufferProgress * 100));
             }
         }
     }
